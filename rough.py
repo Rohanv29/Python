@@ -147,14 +147,27 @@
 # c2=Complex(2,3)
 # print(c1+c2)
 
-class Student:
-    def __init__(self,name,branch,marks):
-        self.name=name
-        self._branch=branch
-        self._marks=marks
-    def display(self):
-        print("Name:",self.name)
-        print("branch",self._branch)
-        print("Marks",self._marks)
-s1=Student("Rohan","CS_AIML",18)
-s1.display()
+# class Student:
+#     def __init__(self,name,branch,marks):
+#         self.name=name
+#         self._branch=branch
+#         self._marks=marks
+#     def display(self):
+#         print("Name:",self.name)
+#         print("branch",self._branch)
+#         print("Marks",self._marks)
+# s1=Student("Rohan","CS_AIML",18)
+# s1.display()
+def my_decorator(func):
+    def wrapper(*args, **kwargs):
+        print("Function is starting")
+        result = func(*args, **kwargs)
+        print("Function is completed")
+        return result
+    return wrapper
+
+@my_decorator
+def add(a, b):
+    return a + b
+
+print(add(10, 20))
